@@ -1,0 +1,791 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>BuildMaadi Header</title>
+
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: "Poppins", sans-serif;
+    }
+
+    body {
+       padding-top: 140px; /* 70 + 70 */
+      background: #ffffff;
+    }
+
+    .header-wrapper {
+      width: 100%;
+    }
+
+    /* top navbar */
+    .navbar {
+      background: #2A4D69;
+      padding: 14px 40px 10px;
+       position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 80px; /* set fixed height */
+      z-index: 1000;
+    }
+
+    .nav-container {
+      max-width: 1280px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 24px;
+    }
+
+    .logo {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      min-width: 160px;
+      color: #ffffff;
+      text-decoration: none;
+    }
+
+    .logo i {
+      font-size: 36px;
+      color: #ffffff;
+      line-height: 1;
+      margin-bottom: 4px;
+    }
+
+    .logo span {
+      font-size: 18px;
+      font-weight: 700;
+      line-height: 1.1;
+    }
+
+    .nav-links {
+      list-style: none;
+      display: flex;
+      align-items: center;
+      gap: 46px;
+      flex: 1;
+      justify-content: center;
+    }
+
+    .nav-links a {
+      text-decoration: none;
+      color: #ffffff;
+      font-size: 16px;
+      font-weight: 700;
+      transition: 0.3s;
+    }
+
+    .nav-links a.active,
+    .nav-links a:hover {
+      color: #2E9AF0;
+    }
+
+    .nav-right {
+      display: flex;
+      align-items: center;
+      gap: 18px;
+    }
+
+    .search-box {
+      width: 255px;
+      height: 46px;
+      background: #f5f5f5;
+      border-radius: 18px;
+      display: flex;
+      align-items: center;
+      padding: 0 16px;
+      gap: 10px;
+    }
+
+    .search-box input {
+      width: 100%;
+      border: none;
+      outline: none;
+      background: transparent;
+      color: #0A1B28;
+      font-size: 15px;
+      font-weight: 400;
+    }
+
+    .search-box input::placeholder {
+      color: #7a7a7a;
+    }
+
+    .search-box i {
+      font-size: 20px;
+      color: #111111;
+      cursor: pointer;
+    }
+
+    .icon-group {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+    }
+
+    .icon-group a {
+      color: #ffffff;
+      font-size: 28px;
+      text-decoration: none;
+      transition: 0.3s;
+    }
+
+    .icon-group a:hover {
+      color: #BFDCF3;
+    }
+    /* responsive */
+    @media (max-width: 1200px) {
+      .nav-container {
+        flex-wrap: wrap;
+        justify-content: center;
+      }
+
+      .nav-links {
+        order: 3;
+        width: 100%;
+        margin-top: 8px;
+        gap: 28px;
+      }
+    }
+
+    @media (max-width: 768px) {
+      .navbar
+         {
+        padding-left: 20px;
+        padding-right: 20px;
+      }
+
+      .nav-links {
+        gap: 18px;
+        flex-wrap: wrap;
+      }
+
+      .nav-links a {
+        font-size: 15px;
+      }
+
+      .search-box {
+        width: 220px;
+        height: 42px;
+      }
+    }
+
+    @media (max-width: 576px) {
+      .nav-right {
+        flex-direction: column;
+        gap: 12px;
+      }
+
+      .search-box {
+        width: 100%;
+        max-width: 260px;
+      }
+    }
+    .container{
+  max-width:100%;
+  margin:auto;
+  padding:20px;
+}
+
+/* BACK */
+.back{
+  font-size:1rem;
+  margin-bottom:10px;
+}
+.back a{
+    text-decoration: none;
+    color: black;
+}
+/* HEADER */
+.title{
+  text-align:center;
+  font-size:1.8rem;
+  font-weight:800;
+}
+
+.subtitle{
+  text-align:center;
+  font-size:1.2rem;
+  margin-top:5px;
+}
+
+.desc{
+  text-align:center;
+  font-size:1rem;
+  color:#777;
+  margin-bottom:15px;
+}
+
+/* INFO BAR */
+.info-bar{
+  display:flex;
+  justify-content:space-between;
+  background:#2f5675;
+  color:#fff;
+  padding:10px;
+  border-radius:8px;
+  font-size:1rem;
+  margin-bottom:20px;
+}
+
+.download{
+  background:#4ea1ff;
+  padding:5px 10px;
+  border-radius:12px;
+}
+
+/* CARD */
+.card{
+  background:#fff;
+  border-radius:12px;
+  border:1px solid #2f5675;
+  padding:20px;
+}
+.card h3{
+    font-size: 1.2rem;
+}
+/* TABLE */
+
+.row{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  padding:12px 0;
+  border-bottom:1px solid #3b3737;
+}
+
+.row img{
+  width:100px;
+  margin-right:10px;
+}
+
+.left{
+  display:flex;
+  align-items:center;
+}
+
+.name{
+  font-weight:600;
+  font-size: 1.3rem;
+}
+
+.sub{
+  font-size:15px;
+  color:#777;
+
+}
+
+.total{
+    font-size: 1.5rem;
+  font-weight:700;
+}
+
+/* FOOTER BTN */
+.btn{
+  display:block;
+  font-size: 20px;
+  margin:20px auto;
+  padding:10px 30px;
+  background:#2f5675;
+  color:#fff;
+  border:none;
+  border-radius:8px;
+}
+    
+
+ 
+    .footer{
+      background: linear-gradient(90deg, #001c2f 0%, #00253d 45%, #001c2f 100%);
+      color:#ffffff;
+      width:100%;
+    }
+
+    .footer-top{
+      max-width:1280px;
+      margin:0 auto;
+      padding:34px 40px 22px;
+      display:grid;
+      grid-template-columns: 1.4fr 1fr 1fr 1.1fr;
+      gap:56px;
+      align-items:start;
+    }
+
+    .footer-logo-box{
+      text-align:center;
+      padding-top:10px;
+    }
+
+    .footer-logo{
+      display:inline-flex;
+      flex-direction:column;
+      align-items:center;
+      text-decoration:none;
+      color:#fff;
+      margin-bottom:22px;
+    }
+
+    .footer-logo i{
+      font-size:52px;
+      line-height:1;
+      margin-bottom:8px;
+    }
+
+    .footer-logo span{
+      font-size:24px;
+      font-weight:700;
+    }
+
+    .address{
+      font-size:18px;
+      font-weight:700;
+      line-height:1.6;
+      max-width:360px;
+      margin:0 auto;
+    }
+
+    .footer-col h3{
+      font-size:28px;
+      font-weight:700;
+      margin-bottom:22px;
+    }
+
+    .footer-col ul{
+      list-style:none;
+    }
+
+    .footer-col ul li{
+      margin-bottom:20px;
+    }
+
+    .footer-col ul li a,
+    .contact-item{
+      color:#ffffff;
+      text-decoration:none;
+      font-size:18px;
+      font-weight:400;
+      transition:0.3s;
+    }
+
+    .footer-col ul li a:hover,
+    .contact-item:hover{
+      color:#BFDCF3;
+    }
+
+    .contact-title{
+      font-size:28px;
+      font-weight:700;
+      margin:12px 0 18px;
+    }
+
+    .contact-row{
+      display:flex;
+      align-items:center;
+      gap:14px;
+      margin-bottom:20px;
+    }
+
+    .contact-row i{
+      font-size:28px;
+      width:28px;
+    }
+
+    .footer-bottom{
+      border-top:2px solid rgba(255,255,255,0.95);
+      border-bottom:2px solid rgba(255,255,255,0.95);
+    }
+
+    .footer-bottom-inner{
+      max-width:1280px;
+      margin:0 auto;
+      padding:10px 40px 16px;
+      display:flex;
+      align-items:flex-end;
+      justify-content:space-between;
+      gap:30px;
+      flex-wrap:wrap;
+    }
+
+    .payment-box h4{
+      font-size:22px;
+      font-weight:700;
+      margin-bottom:10px;
+    }
+
+    .payment-icons{
+      display:flex;
+      align-items:center;
+      gap:10px;
+      flex-wrap:wrap;
+    }
+
+    .pay-card{
+      width:52px;
+      height:30px;
+      background:#ffffff;
+      border-radius:4px;
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      font-size:13px;
+      font-weight:700;
+      color:#1a1a1a;
+      overflow:hidden;
+      border:1px solid rgba(0,0,0,0.08);
+    }
+
+    .gpay{ color:#5f6368; font-weight:600; }
+    .mc{
+      position:relative;
+      gap:0;
+    }
+    .mc::before,
+    .mc::after{
+      content:"";
+      width:18px;
+      height:18px;
+      border-radius:50%;
+      position:absolute;
+      top:50%;
+      transform:translateY(-50%);
+    }
+    .mc::before{ left:12px; background:#ea001b; }
+    .mc::after{ right:12px; background:#f79e1b; }
+    .pp{ color:#003087; }
+    .phonepe{ background:#5f2eea; color:#fff; }
+    .unionpay{
+      background:linear-gradient(90deg,#d91f26 0 33%, #005baa 33% 66%, #00a86b 66% 100%);
+      color:#fff;
+      font-size:10px;
+      line-height:1.1;
+      text-align:center;
+    }
+    .visa{ color:#1a1f71; }
+
+    .social-box{
+      display:flex;
+      align-items:center;
+      gap:18px;
+      flex-wrap:wrap;
+    }
+
+    .social-box h4{
+      font-size:20px;
+      font-weight:700;
+    }
+
+    .social-icons{
+      display:flex;
+      align-items:center;
+      gap:12px;
+    }
+
+    .social-icons a{
+      width:38px;
+      height:38px;
+      border-radius:12px;
+      background:#ffffff;
+      color:#000000;
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      font-size:20px;
+      text-decoration:none;
+      transition:0.3s;
+    }
+
+    .social-icons a:hover{
+      transform:translateY(-2px);
+      background:#BFDCF3;
+    }
+
+    @media (max-width: 1100px){
+      .footer-top{
+        grid-template-columns: 1fr 1fr;
+        gap:40px;
+      }
+
+      .footer-logo-box{
+        grid-column:1 / -1;
+      }
+    }
+
+    @media (max-width: 768px){
+      .footer-top{
+        grid-template-columns:1fr;
+        padding:28px 20px 20px;
+        gap:28px;
+        text-align:center;
+      }
+
+      .footer-col ul li{
+        margin-bottom:14px;
+      }
+
+      .contact-row{
+        justify-content:center;
+      }
+
+      .footer-bottom-inner{
+        padding:12px 20px 14px;
+        flex-direction:column;
+        align-items:flex-start;
+      }
+
+      .social-box{
+        width:100%;
+        justify-content:space-between;
+      }
+
+      .address{
+        font-size:16px;
+      }
+    }
+
+    @media (max-width: 480px){
+      .social-box{
+        flex-direction:column;
+        align-items:flex-start;
+      }
+
+      .pay-card{
+        width:48px;
+        height:28px;
+        font-size:11px;
+      }
+
+      .footer-col h3,
+      .contact-title{
+        font-size:24px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <header class="header-wrapper">
+    <nav class="navbar">
+      <div class="nav-container">
+
+        <a href="#" class="logo">
+          <i class="fa-solid fa-building"></i>
+          <span>BuildMaadi</span>
+        </a>
+
+        <ul class="nav-links">
+          <li><a href="Home.html">Home</a></li>
+          <li><a href="Brands.html">Brands</a></li>
+          <li><a href="Materials.html">Materials</a></li>
+          <li><a href="AI Estimator.html">AI Estimator</a></li>
+          <li><a href="Support.html">Support</a></li>
+        </ul>
+
+        <div class="nav-right">
+          <div class="search-box">
+            <input type="text" placeholder="Search products">
+            <i class="fa-solid fa-magnifying-glass"></i>
+          </div>
+
+          <div class="icon-group">
+            <a href="Cart.html"><i class="fa-solid fa-cart-shopping"></i></a>
+            <a href="User.html"><i class="fa-regular fa-circle-user"></i></a>
+          </div>
+        </div>
+
+      </div>
+    </nav>
+    
+<div class="container">
+
+  <div class="back"><a href="Order Details.html">&lt;Back</a></div>
+
+  <h2 class="title">Order Completed</h2>
+  <p class="subtitle">Your order is completed !</p>
+  <p class="desc">Thanks you . Your Order has been completed</p>
+
+  <!-- INFO -->
+  <div class="info-bar">
+    <div>Order ID<br>#SDGTSOI76IU</div>
+    <div>Payment Method<br>Gpay</div>
+    <div>Transaction ID<br>TSDHJEUR</div>
+    <div>Estimated Delivery<br>20 july 2025</div>
+    <div class="download">Download</div>
+  </div>
+
+  <!-- DETAILS -->
+  <div class="card">
+    <h3>Order Details</h3>
+    <hr>
+    <h3>Materials</h3>
+    <div class="row">
+      <div class="left">
+        <img src="Images/image-removebg-preview (90).png">
+        <div>
+          <div class="name">Ultratech</div>
+          <div class="sub">20 Bag</div>
+        </div>
+      </div>
+      <div>₹ 6,600</div>
+    </div>
+
+    <div class="row">
+      <div class="left">
+        <img src="Images/image-removebg-preview (98).png">
+        <div>
+          <div class="name">White Cement</div>
+          <div class="sub">20 Bag</div>
+        </div>
+      </div>
+      <div>₹ 5100</div>
+    </div>
+
+    <div class="row">
+      <div class="left">
+        <img src="Images/R (1).png">
+        <div>
+          <div class="name">Steel TMT Bar</div>
+          <div class="sub">2 Tonne</div>
+        </div>
+      </div>
+      <div>₹ 50,000</div>
+    </div>
+
+    <div class="row">
+      <div class="left">
+        <img src="Images/brick-pile-stock.png">
+        <div>
+          <div class="name">Red bricks</div>
+          <div class="sub">5 Tonne</div>
+        </div>
+      </div>
+      <div>₹ 15,000</div>
+    </div>
+
+    <div class="row">
+      <div class="left">
+        <img src="Images/roofing-materials-zip-roofing.png">
+        <div>
+          <div class="name">Roofing Sheet</div>
+          <div class="sub">10 SQ FT</div>
+        </div>
+      </div>
+      <div>₹ 3800</div>
+    </div>
+
+    <div class="row">
+      <div>Taxes</div>
+      <div>₹ 4,472</div>
+    </div>
+
+    <div class="row">
+      <div>Coupon Discount</div>
+      <div>₹ 0</div>
+    </div>
+
+    <div class="row total">
+      <div>Total</div>
+      <div>₹ 80,500</div>
+    </div>
+
+  </div>
+
+  <a style="text-decoration: none;" href="Home.html"><button class="btn">Done</button></a>
+
+</div>
+ <footer class="footer">
+    <div class="footer-top">
+
+      <div class="footer-logo-box">
+        <a href="#" class="footer-logo">
+          <i class="fa-solid fa-building"></i>
+          <span>BuildMaadi</span>
+        </a>
+
+        <p class="address">
+          Gardens Lane, Hi-Tech City,<br>
+          Madhapur, Hyderabad-500081
+        </p>
+      </div>
+
+      <div class="footer-col">
+        <h3>Information</h3>
+        <ul>
+          <li><a href="Brands.html">Brands</a></li>
+          <li><a href="Materials.html">Materials</a></li>
+          <li><a href="AI Estimator.html">AI Estimator</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-col">
+        <h3>Policy</h3>
+        <ul>
+          <li><a href="#">Privacy Policy</a></li>
+          <li><a href="#">Shipping Policy</a></li>
+          <li><a href="#">Terms &amp; Conditions</a></li>
+          <li><a href="FAQ.html">FAQ</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-col">
+        <h3>My Account</h3>
+        <ul>
+          <li><a href="My order.html">My Orders</a></li>
+          <li><a href="Track order.html">Order Tracking</a></li>
+        </ul>
+
+        <div class="contact-title">Contact With Us</div>
+
+        <div class="contact-row">
+          <i class="fa-solid fa-phone"></i>
+          <a href="tel:+919876543204" class="contact-item">+91 9876543204</a>
+        </div>
+
+        <div class="contact-row">
+          <i class="fa-regular fa-envelope"></i>
+          <a href="mailto:Info@BuildMaadi.in" class="contact-item">Info@BuildMaadi.in</a>
+        </div>
+      </div>
+
+    </div>
+
+    <div class="footer-bottom">
+      <div class="footer-bottom-inner">
+
+        <div class="payment-box">
+          <h4>Payment</h4>
+          <div class="payment-icons">
+            <div class="pay-card gpay">GPay</div>
+            <div class="pay-card mc"></div>
+            <div class="pay-card pp">PayPal</div>
+            <div class="pay-card phonepe">PhonePe</div>
+            <div class="pay-card unionpay">UnionPay</div>
+            <div class="pay-card visa">VISA</div>
+          </div>
+        </div>
+
+        <div class="social-box">
+          <h4>Follow Us on</h4>
+          <div class="social-icons">
+            <a href="#"><i class="fa-brands fa-facebook-f"></i></a>
+            <a href="#"><i class="fa-brands fa-instagram"></i></a>
+            <a href="#"><i class="fa-brands fa-x-twitter"></i></a>
+            <a href="#"><i class="fa-brands fa-youtube"></i></a>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </footer>
+
+</body>
+</html>

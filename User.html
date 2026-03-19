@@ -1,0 +1,444 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>BuildMaadi Login / Register</title>
+
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" />
+
+  <style>
+    *{
+      margin:0;
+      padding:0;
+      box-sizing:border-box;
+      font-family:"Poppins", sans-serif;
+    }
+
+    body{
+      background:#000;
+      min-height:100vh;
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      padding:20px;
+    }
+
+    .main-wrapper{
+      width:100%;
+      max-width:1360px;
+      background:#efefef;
+      border-radius:6px;
+      padding:48px 60px;
+    }
+
+    .auth-layout{
+      display:grid;
+      grid-template-columns:1.2fr 0.8fr;
+      align-items:center;
+      gap:60px;
+    }
+
+    .left-panel{
+      display:flex;
+      align-items:center;
+      justify-content:center;
+    }
+
+    .circle-visual{
+      width:560px;
+      height:560px;
+      border-radius:50%;
+      position:relative;
+      overflow:hidden;
+      background-size:cover;
+      background-position:center;
+      box-shadow:inset 0 0 0 12px rgba(255,255,255,0.15);
+    }
+
+    .login-bg{
+      background-image:url("Images/reg\ login.png");
+    }
+
+    .register-bg{
+      background-image:url("Images/reg\ login1.png");
+    }
+
+    .material-image{
+      position:absolute;
+      left:50%;
+      top:56%;
+      transform:translate(-50%,-50%);
+      width:210px;
+      z-index:4;
+      filter:drop-shadow(0 10px 10px rgba(0,0,0,0.15));
+    }
+
+    .auth-card{
+      max-width:460px;
+      width:100%;
+      margin:0 auto;
+      background:linear-gradient(135deg,#e4f0eb 0%, #e4efec 100%);
+      border-radius:24px;
+      padding:26px 30px 22px;
+      box-shadow:0 10px 22px rgba(0,0,0,0.18);
+    }
+
+    .auth-title{
+      text-align:center;
+      font-size:34px;
+      font-weight:800;
+      line-height:1.1;
+      color:#000;
+      margin-bottom:2px;
+    }
+
+    .brand-name{
+      text-align:center;
+      font-size:32px;
+      font-weight:800;
+      color:#2f5675;
+      line-height:1.1;
+      margin-bottom:16px;
+    }
+
+    .tab-switch{
+      width:100%;
+      max-width:320px;
+      height:48px;
+      margin:0 auto 20px;
+      background:#2f5675;
+      border-radius:30px;
+      padding:6px;
+      display:flex;
+      align-items:center;
+      box-shadow:0 8px 14px rgba(0,0,0,0.18);
+    }
+
+    .tab-btn{
+      flex:1;
+      height:100%;
+      border:none;
+      border-radius:24px;
+      background:transparent;
+      color:#fff;
+      font-size:16px;
+      font-weight:700;
+      cursor:pointer;
+      transition:0.3s;
+    }
+
+    .tab-btn.active{
+      background:#2d8ceb;
+    }
+
+    .sub-text{
+      text-align:center;
+      font-size:14px;
+      font-weight:700;
+      line-height:1.6;
+      color:#314f69;
+      margin-bottom:22px;
+      padding:0 8px;
+    }
+
+    .form-panel{
+      display:none;
+    }
+    .form-panel a{
+      text-decoration: none;
+      
+    }
+    .form-panel.active{
+      display:block;
+    }
+
+    .field-group{
+      margin-bottom:16px;
+    }
+
+    .field-group label{
+      display:block;
+      font-size:14px;
+      font-weight:700;
+      color:#2f5675;
+      margin-bottom:6px;
+    }
+
+    .input-wrap{
+      position:relative;
+    }
+
+    .input-wrap input{
+      width:100%;
+      height:48px;
+      border:1.6px solid #5c7891;
+      border-radius:24px;
+      background:#fff;
+      outline:none;
+      padding:0 20px;
+      font-size:14px;
+      color:#333;
+    }
+
+    .input-wrap input::placeholder{
+      color:#c0c0c0;
+    }
+
+    .input-wrap.password input{
+      padding-right:48px;
+    }
+
+    .eye-icon{
+      position:absolute;
+      right:16px;
+      top:50%;
+      transform:translateY(-50%);
+      color:#111;
+      font-size:16px;
+      cursor:pointer;
+    }
+
+    .form-row{
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      gap:16px;
+      margin-top:4px;
+      margin-bottom:18px;
+      flex-wrap:wrap;
+    }
+
+    .remember{
+      display:flex;
+      align-items:center;
+      gap:8px;
+      font-size:14px;
+      font-weight:600;
+      color:#2f5675;
+    }
+
+    .remember input{
+      width:14px;
+      height:14px;
+    }
+
+    .forgot-link{
+      text-decoration:none;
+      color:#2d8ceb;
+      font-size:14px;
+      font-weight:700;
+    }
+
+    .submit-btn{
+      display:block;
+      width:210px;
+      max-width:100%;
+      height:44px;
+      margin:12px auto 0;
+      border:none;
+      border-radius:24px;
+      background:#2d8ceb;
+      color:#fff;
+      font-size:16px;
+      font-weight:700;
+      cursor:pointer;
+    }
+
+    @media (max-width: 1100px){
+      .auth-layout{
+        grid-template-columns:1fr;
+        gap:30px;
+      }
+
+      .circle-visual{
+        width:460px;
+        height:460px;
+      }
+    }
+
+    @media (max-width: 640px){
+      .main-wrapper{
+        padding:24px 16px;
+      }
+
+      .circle-visual{
+        width:320px;
+        height:320px;
+      }
+
+      .circle-visual::before{
+        inset:46px;
+        border-width:10px;
+      }
+
+      .shape-cut.one{
+        width:220px;
+        height:56px;
+        top:132px;
+        left:74px;
+      }
+
+      .shape-cut.two{
+        width:150px;
+        height:56px;
+        top:190px;
+        left:52px;
+      }
+
+      .material-image{
+        width:120px;
+      }
+
+      .auth-card{
+        padding:22px 18px;
+      }
+
+      .auth-title{
+        font-size:28px;
+      }
+
+      .brand-name{
+        font-size:26px;
+      }
+
+      .sub-text{
+        font-size:13px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="main-wrapper">
+    <div class="auth-layout">
+
+      <div class="left-panel">
+        <div class="circle-visual login-bg" id="leftVisual">
+          
+        </div>
+      </div>
+
+      <div class="right-panel">
+        <div class="auth-card">
+          <h1 class="auth-title">Welcome</h1>
+          <div class="brand-name">BuildMaadi</div>
+
+          <div class="tab-switch">
+            <button class="tab-btn active" id="loginTab" onclick="showLogin()">Login</button>
+            <button class="tab-btn" id="registerTab" onclick="showRegister()">Register</button>
+          </div>
+
+          <!-- LOGIN PANEL -->
+          <div class="form-panel active" id="loginPanel">
+            <p class="sub-text">
+              Lorem Ipsum is simply dummy text of the printing
+              and typesetting industry.
+            </p>
+
+            <div class="field-group">
+              <label>User name</label>
+              <div class="input-wrap">
+                <input type="text" placeholder="Enter Your User name" />
+              </div>
+            </div>
+
+            <div class="field-group">
+              <label>Password</label>
+              <div class="input-wrap password">
+                <input type="password" id="loginPassword" placeholder="Enter Your Password" />
+                <i class="fa-regular fa-eye-slash eye-icon" onclick="togglePassword('loginPassword', this)"></i>
+              </div>
+            </div>
+
+            <div class="form-row">
+              <label class="remember">
+                <input type="checkbox" />
+                <span>Remember me</span>
+              </label>
+              <a href="#" class="forgot-link">Forgot Password ?</a>
+            </div>
+
+            <a href="Home.html"><button class="submit-btn">Login</button></a>
+          </div>
+
+          <!-- REGISTER PANEL -->
+          <div class="form-panel" id="registerPanel">
+            <p class="sub-text">
+              Lorem Ipsum is simply dummy text of the printing
+              and typesetting industry.
+            </p>
+
+            <div class="field-group">
+              <label>Email Address</label>
+              <div class="input-wrap">
+                <input type="email" placeholder="Enter your Email Address" />
+              </div>
+            </div>
+
+            <div class="field-group">
+              <label>User name</label>
+              <div class="input-wrap">
+                <input type="text" placeholder="Enter your User name" />
+              </div>
+            </div>
+
+            <div class="field-group">
+              <label>Password</label>
+              <div class="input-wrap password">
+                <input type="password" id="registerPassword" placeholder="Enter your Password" />
+                <i class="fa-regular fa-eye-slash eye-icon" onclick="togglePassword('registerPassword', this)"></i>
+              </div>
+            </div>
+
+            <a href="Home.html"><button class="submit-btn">Register</button></a>
+          </div>
+
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <script>
+    function showLogin() {
+      document.getElementById("loginPanel").classList.add("active");
+      document.getElementById("registerPanel").classList.remove("active");
+
+      document.getElementById("loginTab").classList.add("active");
+      document.getElementById("registerTab").classList.remove("active");
+
+      document.getElementById("leftVisual").classList.remove("register-bg");
+      document.getElementById("leftVisual").classList.add("login-bg");
+
+      document.getElementById("centerImage").src = "https://pngimg.com/d/construction_PNG44.png";
+    }
+
+    function showRegister() {
+      document.getElementById("registerPanel").classList.add("active");
+      document.getElementById("loginPanel").classList.remove("active");
+
+      document.getElementById("registerTab").classList.add("active");
+      document.getElementById("loginTab").classList.remove("active");
+
+      document.getElementById("leftVisual").classList.remove("login-bg");
+      document.getElementById("leftVisual").classList.add("register-bg");
+    }
+
+    function togglePassword(inputId, icon) {
+      const input = document.getElementById(inputId);
+      if (input.type === "password") {
+        input.type = "text";
+        icon.classList.remove("fa-eye-slash");
+        icon.classList.add("fa-eye");
+      } else {
+        input.type = "password";
+        icon.classList.remove("fa-eye");
+        icon.classList.add("fa-eye-slash");
+      }
+    }
+  </script>
+
+</body>
+</html>
